@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الدخول الآمنة</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم العصري والمتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo العربي الأنيق من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        // إعدادات Tailwind المخصصة لدعم خط Cairo والألوان
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 overflow-x-hidden relative selection:bg-indigo-500 selection:text-white">
+
+    <!-- خلفية جمالية بتدرجات ضوئية ناعمة -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-32 -right-32 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- الحاوية الرئيسية للتطبيق -->
+    <main class="w-full max-w-md relative z-10">
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الأولى: الواجهة الرئيسية (تحتوي على زر "افتح")     -->
+        <!-- ========================================================= -->
+        <section id="welcome-view" class="transition-all duration-500 ease-out transform opacity-100 scale-100">
+            <div class="bg-slate-900/70 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-8 sm:p-10 shadow-2xl text-center flex flex-col items-center">
+                
+                <!-- أيقونة القفل العائمة -->
+                <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-indigo-600 to-blue-500 flex items-center justify-center shadow-lg shadow-indigo-500/30 mb-6 animate-float">
+                    <i data-lucide="lock" class="w-10 h-10 text-white"></i>
+                </div>
+
+                <!-- عنوان ترحيبي -->
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-3 tracking-tight">
+                    مرحباً بك في البوابة
+                </h1>
+                <p class="text-slate-400 text-sm sm:text-base mb-10 leading-relaxed max-w-xs">
+                    اضغط على المفتاح أدناه للانتقال إلى صفحة التحقق وإدخال بيانات الوصول الخاصة بك.
+                </p>
+
+                <!-- زر "افتح" الرئيسي البارز -->
+                <button 
+                    id="open-btn"
+                    type="button"
+                    onclick="navigateToForm()"
+                    class="group relative w-full sm:w-64 py-4 px-8 rounded-2xl bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-xl shadow-xl shadow-indigo-600/30 hover:shadow-indigo-500/50 transition-all duration-300 transform hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-3 cursor-pointer focus:outline-none focus:ring-4 focus:ring-indigo-500/50"
+                >
+                    <i data-lucide="key-round" class="w-6 h-6 transition-transform duration-300 group-hover:rotate-45"></i>
+                    <span>افتح</span>
+                </button>
+
+                <!-- تلميح بسيط أسفل الزر -->
+                <div class="mt-8 flex items-center gap-2 text-xs text-slate-500">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+                    <span>اتصال آمن ومشفر بالكامل</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الصفحة الثانية: نموذج إدخال العنوان وكلمة السر             -->
+        <!-- ========================================================= -->
+        <section id="form-view" class="hidden transition-all duration-500 ease-out transform opacity-0 translate-y-6">
+            <div class="bg-slate-900/80 backdrop-blur-xl border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                
+                <!-- شريط علوي يحتوي على زر العودة -->
+                <div class="flex items-center justify-between mb-6">
+                    <button 
+                        type="button"
+                        onclick="navigateToWelcome()"
+                        class="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-800 px-3.5 py-2 rounded-xl transition-colors duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-slate-600"
+                    >
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        <span>عودة</span>
+                    </button>
+
+                    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                        البوابة مفتوحة
+                    </span>
+                </div>
+
+                <!-- عنوان النموذج -->
+                <div class="mb-7">
+                    <h2 class="text-2xl font-bold text-white mb-1.5">بيانات الدخول</h2>
+                    <p class="text-slate-400 text-sm">يرجى إدخال العنوان وكلمة السر للمتابعة.</p>
+                </div>
+
+                <!-- نموذج الإدخال -->
+                <form id="access-form" onsubmit="handleFormSubmit(event)" class="space-y-5" novalidate>
+                    
+                    <!-- حقل العنوان -->
+                    <div>
+                        <label for="address-input" class="block text-sm font-semibold text-slate-300 mb-2">
+                            العنوان
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="address-input" 
+                                name="address"
+                                required
+                                placeholder="أدخل العنوان أو الرابط الخاص بك..."
+                                class="w-full bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 rounded-xl py-3.5 pr-11 pl-4 text-white placeholder-slate-500 text-sm transition-all duration-200 outline-none"
+                            >
+                        </div>
+                        <p id="address-error" class="hidden text-rose-400 text-xs mt-1.5 flex items-center gap-1">
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                            <span>يرجى إدخال العنوان بشكل صحيح</span>
+                        </p>
+                    </div>
+
+                    <!-- حقل كلمة السر -->
+                    <div>
+                        <label for="password-input" class="block text-sm font-semibold text-slate-300 mb-2">
+                            كلمة السر
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="lock-keyhole" class="w-5 h-5"></i>
+                            </div>
+                            <input 
+                                type="password" 
+                                id="password-input" 
+                                name="password"
+                                required
+                                placeholder="••••••••"
+                                class="w-full bg-slate-950/70 border border-slate-700/80 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30 rounded-xl py-3.5 pr-11 pl-12 text-white placeholder-slate-500 text-sm transition-all duration-200 outline-none"
+                            >
+                            <!-- زر إظهار / إخفاء كلمة السر -->
+                            <button 
+                                type="button" 
+                                onclick="togglePasswordVisibility()"
+                                aria-label="إظهار أو إخفاء كلمة السر"
+                                class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 hover:text-slate-200 transition-colors cursor-pointer focus:outline-none"
+                            >
+                                <i id="eye-icon" data-lucide="eye" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <p id="password-error" class="hidden text-rose-400 text-xs mt-1.5 flex items-center gap-1">
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                            <span>يرجى إدخال كلمة السر</span>
+                        </p>
+                    </div>
+
+                    <!-- زر الإرسال / تسجيل الدخول -->
+                    <div class="pt-2">
+                        <button 
+                            type="submit"
+                            id="submit-btn"
+                            class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-base shadow-lg shadow-emerald-600/25 hover:shadow-emerald-500/40 transition-all duration-300 transform active:scale-98 flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-4 focus:ring-emerald-500/40"
+                        >
+                            <span>تسجيل الدخول</span>
+                            <i data-lucide="log-in" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- صندوق رسائل الحالة التفاعلي (بديل alert) -->
+                <div id="status-box" class="hidden mt-5 p-4 rounded-2xl border transition-all duration-300">
+                    <div class="flex items-start gap-3">
+                        <div id="status-icon-wrapper" class="mt-0.5"></div>
+                        <div class="flex-1">
+                            <h4 id="status-title" class="text-sm font-bold"></h4>
+                            <p id="status-message" class="text-xs mt-1 leading-relaxed opacity-90"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- السكربت التفاعلي لإدارة التنقل والتحقق -->
+    <script>
+        // تفعيل أيقونات Lucide عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+
+        // المراجع لعناصر الواجهة
+        const welcomeView = document.getElementById('welcome-view');
+        const formView = document.getElementById('form-view');
+        const addressInput = document.getElementById('address-input');
+        const passwordInput = document.getElementById('password-input');
+        const addressError = document.getElementById('address-error');
+        const passwordError = document.getElementById('password-error');
+        const statusBox = document.getElementById('status-box');
+        const statusTitle = document.getElementById('status-title');
+        const statusMessage = document.getElementById('status-message');
+        const statusIconWrapper = document.getElementById('status-icon-wrapper');
+
+        /**
+         * الانتقال السلس من الواجهة الرئيسية إلى صفحة إدخال البيانات
+         */
+        function navigateToForm() {
+            // إخفاء الواجهة الأولى بتأثير حركي
+            welcomeView.classList.remove('opacity-100', 'scale-100');
+            welcomeView.classList.add('opacity-0', 'scale-95');
+
+            setTimeout(() => {
+                welcomeView.classList.add('hidden');
+                
+                // إظهار واجهة النموذج
+                formView.classList.remove('hidden');
+                // إعادة تفعيل الأيقونات داخل النموذج لضمان ظهورها
+                if (window.lucide) lucide.createIcons();
+
+                // تأخير بسيط لتفعيل أنيميشن الظهور
+                requestAnimationFrame(() => {
+                    formView.classList.remove('opacity-0', 'translate-y-6');
+                    formView.classList.add('opacity-100', 'translate-y-0');
+                    addressInput.focus();
+                });
+            }, 300);
+        }
+
+        /**
+         * العودة السلسة من صفحة النموذج إلى الواجهة الرئيسية
+         */
+        function navigateToWelcome() {
+            // إخفاء رسالة الحالة والأخطاء عند العودة
+            resetFormState();
+
+            formView.classList.remove('opacity-100', 'translate-y-0');
+            formView.classList.add('opacity-0', 'translate-y-6');
+
+            setTimeout(() => {
+                formView.classList.add('hidden');
+                welcomeView.classList.remove('hidden');
+
+                requestAnimationFrame(() => {
+                    welcomeView.classList.remove('opacity-0', 'scale-95');
+                    welcomeView.classList.add('opacity-100', 'scale-100');
+                });
+            }, 300);
+        }
+
+        /**
+         * تبديل إظهار أو إخفاء كلمة السر
+         */
+        function togglePasswordVisibility() {
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            
+            const eyeIcon = document.getElementById('eye-icon');
+            eyeIcon.setAttribute('data-lucide', isPassword ? 'eye-off' : 'eye');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        /**
+         * إعادة ضبط التنبيهات والأخطاء
+         */
+        function resetFormState() {
+            addressError.classList.add('hidden');
+            passwordError.classList.add('hidden');
+            addressInput.classList.remove('border-rose-500');
+            passwordInput.classList.remove('border-rose-500');
+            statusBox.classList.add('hidden');
+        }
+
+        /**
+         * معالجة إرسال النموذج والتحقق من المدخلات
+         */
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            resetFormState();
+
+            const addressValue = addressInput.value.trim();
+            const passwordValue = passwordInput.value.trim();
+            let isValid = true;
+
+            // التحقق من حقل العنوان
+            if (!addressValue) {
+                addressError.classList.remove('hidden');
+                addressInput.classList.add('border-rose-500');
+                isValid = false;
+            }
+
+            // التحقق من حقل كلمة السر
+            if (!passwordValue) {
+                passwordError.classList.remove('hidden');
+                passwordInput.classList.add('border-rose-500');
+                isValid = false;
+            }
+
+            if (!isValid) {
+                if (window.lucide) lucide.createIcons();
+                return;
+            }
+
+            // محاكاة عملية تسجيل الدخول وعرض رسالة نجاح أنيقة
+            const submitBtn = document.getElementById('submit-btn');
+            const originalBtnContent = submitBtn.innerHTML;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>جاري التحقق...</span>
+            `;
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+                if (window.lucide) lucide.createIcons();
+
+                // عرض رسالة النجاح
+                showStatusMessage(
+                    'success',
+                    'تم تسجيل الدخول بنجاح!',
+                    `تم استلام العنوان "${addressValue}" والتحقق من كلمة السر بنجاح.`
+                );
+            }, 800);
+        }
+
+        /**
+         * عرض صندوق الرسائل التفاعلي
+         */
+        function showStatusMessage(type, title, message) {
+            statusBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300', 'bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
+            
+            if (type === 'success') {
+                statusBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+                statusIconWrapper.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>';
+            } else {
+                statusBox.classList.add('bg-rose-500/10', 'border-rose-500/30', 'text-rose-300');
+                statusIconWrapper.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-400"></i>';
+            }
+
+            statusTitle.textContent = title;
+            statusMessage.textContent = message;
+            if (window.lucide) lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
